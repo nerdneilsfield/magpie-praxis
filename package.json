@@ -1,0 +1,13 @@
+{
+  "name": "magpie-praxis",
+  "version": "0.1.0",
+  "description": "Praxis as a Magpie agent: Magpie's endpoint and model catalog in models.json, and the model new Praxis sessions start on in config.toml",
+  "type": "module",
+  "files": ["praxis.agent.js", "README.md"],
+  "keywords": ["magpie", "magpie-agent", "praxis", "llm-gateway"],
+  "license": "MIT",
+  "scripts": {
+    "test": "bun test praxis.test.mjs"
+  },
+  "magpie": { "agent": "./praxis.agent.js" }
+}
