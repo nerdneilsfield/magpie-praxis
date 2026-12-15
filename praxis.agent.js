@@ -16,6 +16,18 @@ export const agent = {
     format: "toml",
     model: "model.name",
   },
+  // Praxis's global files. Its mcp.json is Pi's: mcpServers of
+  // command/args/env/cwd or url/headers, with "type" only stdio or
+  // streamable-http, and timeout in seconds. Command Code's format writes
+  // that shape (its "transport" key Praxis ignores, and infers the type from
+  // url), never an SSE server, and no timeout; Claude's would write SSE
+  // servers Praxis can't load and timeouts in milliseconds.
+  library: {
+    instructions: "~/.config/praxis/AGENTS.md",
+    mcp: "~/.config/praxis/mcp.json",
+    mcpFormat: "commandcode",
+    skills: "~/.config/praxis/skills",
+  },
   // Praxis sends User-Agent praxis/<version>
   ua: ["praxis"],
   notice: "New Praxis sessions start on this model; /model in Praxis still switches. 新开的 Praxis 会话从这个模型开始；Praxis 里的 /model 仍可切换。",

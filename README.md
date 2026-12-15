@@ -7,6 +7,14 @@
 
 关闭后，magpie 会把两个文件恢复成连接前的内容。文件里的其他 provider、注释和设置都不会被改动。
 
+magpie Library 里勾选给 Praxis 的内容会写进 Praxis 的全局目录：
+
+- 指令：以 `<!-- magpie:begin -->` 块追加到 `~/.config/praxis/AGENTS.md`。
+- MCP 服务器：写进 `~/.config/praxis/mcp.json` 的 `mcpServers`。Praxis 不支持 SSE，magpie 不会把 SSE 服务器发给它。
+- 技能：以符号链接放进 `~/.config/praxis/skills/`。
+
+在 Library 里取消后，magpie 只删除自己写的部分。
+
 ## 安装
 
 ```sh
