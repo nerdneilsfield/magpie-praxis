@@ -1,19 +1,27 @@
 # magpie-praxis
 
-把 Praxis 接进 [magpie](https://usemagpie.ai) 的 Agents 页。在 Agents 页给 Praxis 选一个 magpie 的模型后，插件会写入两处配置：
+把 Praxis 接进 [magpie](https://usemagpie.ai) 的 Agents 页。需要 Praxis 0.4。插件只写 Praxis 的默认配置目录 `~/.config/praxis`，涉及五类内容。
 
-- `~/.config/praxis/models.json`：写入 `magpie` provider，内容是 magpie 网关地址、magpie 为 Praxis 分配的密钥（`magpie-praxis`）和 magpie 当前的模型列表。模型列表跟随 magpie 的模型目录变化。
-- `~/.config/praxis/config.toml`：把 `[model].name` 设为 `magpie/<模型 id>`，新开的 Praxis 会话从这个模型开始。
+## 模型
 
-关闭后，magpie 会把两个文件恢复成连接前的内容。文件里的其他 provider、注释和设置都不会被改动。
+在 Agents 页给 Praxis 选一个 magpie 的模型后，插件写入：
 
-magpie Library 里勾选给 Praxis 的内容会写进 Praxis 的全局目录：
+- `models.json`：`magpie` provider，内容是 magpie 网关地址、magpie 为 Praxis 分配的密钥（`magpie-praxis`）和 magpie 当前的模型列表。模型列表跟随 magpie 的模型目录变化。
+- `config.toml`：把 `[model].name` 设为 `magpie/<模型 id>`，新开的 Praxis 会话从这个模型开始。Praxis 里的 `/model` 仍可切换。
 
-- 指令：以 `<!-- magpie:begin -->` 块追加到 `~/.config/praxis/AGENTS.md`。
-- MCP 服务器：写进 `~/.config/praxis/mcp.json` 的 `mcpServers`。Praxis 不支持 SSE，magpie 不会把 SSE 服务器发给它。
-- 技能：以符号链接放进 `~/.config/praxis/skills/`。
+关闭后，magpie 会把这两个文件恢复成连接前的内容。文件里的其他 provider、注释和设置都不会被改动。
+
+## Library 内容
+
+magpie Library 里勾选给 Praxis 的内容写进同一个目录：
+
+- 指令：以 `<!-- magpie:begin -->` 块追加到 `AGENTS.md`。
+- MCP 服务器：写进 `mcp.json` 的 `mcpServers`。Praxis 不支持 SSE，magpie 不会把 SSE 服务器发给它。
+- 技能：以符号链接放进 `skills/`。
 
 在 Library 里取消后，magpie 只删除自己写的部分。
+
+Praxis 0.4 自带内置技能。`skills/` 里与内置技能同名的技能会覆盖内置的那一个，所以 Library 里的同名技能生效时，内置版本不再使用。
 
 ## 安装
 
